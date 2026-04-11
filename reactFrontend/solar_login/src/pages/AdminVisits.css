@@ -1,0 +1,688 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Root ── */
+.av-root {
+  min-height: 100vh;
+  background: #080c14;
+  font-family: 'DM Mono', monospace;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Top Bar ── */
+.av-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+  border-bottom: 1px solid rgba(255, 184, 48, 0.12);
+  background: rgba(8, 12, 20, 0.95);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.av-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+}
+
+.av-logo-sun {
+  font-size: 1.4rem;
+  filter: drop-shadow(0 0 8px #ffb830);
+}
+
+.av-logo-accent {
+  color: #ffb830;
+}
+
+.av-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.av-admin-badge {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #ffb830;
+  background: rgba(255, 184, 48, 0.1);
+  border: 1px solid rgba(255, 184, 48, 0.25);
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.av-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 75, 75, 0.08);
+  border: 1px solid rgba(255, 75, 75, 0.2);
+  color: #ff6b6b;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.04em;
+}
+
+.av-logout-btn:hover {
+  background: rgba(255, 75, 75, 0.15);
+  border-color: rgba(255, 75, 75, 0.4);
+  transform: translateY(-1px);
+}
+
+.av-logout-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Main Content ── */
+.av-content {
+  flex: 1;
+  padding: 40px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Page Header ── */
+.av-page-header {
+  margin-bottom: 36px;
+}
+
+.av-page-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.av-page-title span {
+  color: #ffb830;
+}
+
+.av-page-sub {
+  font-size: 0.78rem;
+  color: #4a5568;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Stats Row ── */
+.av-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.av-stat-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 20px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.av-stat-card:hover {
+  border-color: rgba(255, 184, 48, 0.2);
+}
+
+.av-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ffb830, transparent);
+  opacity: 0.6;
+}
+
+.av-stat-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: #4a5568;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.av-stat-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffb830;
+}
+
+.av-stat-sub {
+  font-size: 0.7rem;
+  color: #2d3748;
+  margin-top: 4px;
+}
+
+/* ── Controls Row ── */
+.av-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.av-search-wrap {
+  flex: 1;
+  position: relative;
+}
+
+.av-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #4a5568;
+  font-size: 0.85rem;
+}
+
+.av-search {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 11px 16px 11px 40px;
+  color: #e2e8f0;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.av-search::placeholder {
+  color: #2d3748;
+}
+
+.av-search:focus {
+  border-color: rgba(255, 184, 48, 0.3);
+}
+
+.av-result-count {
+  font-size: 0.72rem;
+  color: #4a5568;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.av-result-count span {
+  color: #ffb830;
+}
+
+/* ── Table ── */
+.av-table-wrap {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.av-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.av-table thead {
+  background: rgba(255, 184, 48, 0.05);
+  border-bottom: 1px solid rgba(255, 184, 48, 0.12);
+}
+
+.av-table th {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffb830;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.av-table td {
+  padding: 14px 18px;
+  font-size: 0.8rem;
+  color: #a0aec0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: middle;
+}
+
+.av-table tbody tr {
+  transition: background 0.15s;
+  animation: fadeUp 0.3s ease both;
+}
+
+.av-table tbody tr:hover {
+  background: rgba(255, 184, 48, 0.04);
+}
+
+.av-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Staggered row animations ── */
+.av-table tbody tr:nth-child(1)  { animation-delay: 0.03s; }
+.av-table tbody tr:nth-child(2)  { animation-delay: 0.06s; }
+.av-table tbody tr:nth-child(3)  { animation-delay: 0.09s; }
+.av-table tbody tr:nth-child(4)  { animation-delay: 0.12s; }
+.av-table tbody tr:nth-child(5)  { animation-delay: 0.15s; }
+.av-table tbody tr:nth-child(6)  { animation-delay: 0.18s; }
+.av-table tbody tr:nth-child(7)  { animation-delay: 0.21s; }
+.av-table tbody tr:nth-child(8)  { animation-delay: 0.24s; }
+.av-table tbody tr:nth-child(9)  { animation-delay: 0.27s; }
+.av-table tbody tr:nth-child(10) { animation-delay: 0.30s; }
+
+/* ── Row number ── */
+.av-row-num {
+  color: #2d3748;
+  font-size: 0.7rem;
+}
+
+/* ── Name cell ── */
+.av-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.av-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 184, 48, 0.15);
+  border: 1px solid rgba(255, 184, 48, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #ffb830;
+  flex-shrink: 0;
+}
+
+.av-name-text {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+/* ── Date badge ── */
+.av-date-badge {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* ── Booked on ── */
+.av-booked-on {
+  color: #2d3748;
+  font-size: 0.73rem;
+}
+
+/* ── Note ── */
+.av-note {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #4a5568;
+  font-size: 0.75rem;
+}
+
+/* ── Empty state ── */
+.av-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #2d3748;
+}
+
+.av-empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.av-empty-text {
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+/* ── Loading / Error full-page states ── */
+.av-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 16px;
+  font-family: 'DM Mono', monospace;
+  background: #080c14;
+  color: #4a5568;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.av-state-icon {
+  font-size: 2rem;
+}
+
+.av-state.error {
+  color: #ff6b6b;
+}
+
+.av-state.error .av-state-icon {
+  filter: drop-shadow(0 0 8px #ff6b6b);
+}
+
+/* ── Spinner ── */
+.av-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(255, 184, 48, 0.15);
+  border-top-color: #ffb830;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Keyframes ── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   APPEND THESE STYLES TO YOUR EXISTING AdminVisits.css
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Tab Navigation ── */
+.av-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 5px;
+  width: fit-content;
+}
+
+.av-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.av-tab:hover {
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.av-tab-active {
+  background: rgba(255, 200, 60, 0.12);
+  color: #ffc83c;
+  box-shadow: 0 0 0 1px rgba(255, 200, 60, 0.25);
+}
+
+.av-tab-active svg {
+  stroke: #ffc83c;
+}
+
+.av-tab-count {
+  background: rgba(255, 200, 60, 0.18);
+  color: #ffc83c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Products — stat card modifiers ── */
+.ap-stat-warn {
+  border-color: rgba(251, 191, 36, 0.3) !important;
+}
+
+.ap-stat-warn .av-stat-value {
+  color: #fbbf24;
+}
+
+.ap-stat-danger {
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+.ap-stat-danger .av-stat-value {
+  color: #ef4444;
+}
+
+/* ── Product thumbnail / avatar ── */
+.ap-product-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.ap-product-avatar {
+  font-size: 0.75rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* ── SKU ── */
+.ap-sku {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.05em;
+}
+
+/* ── Category badge ── */
+.ap-category-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+/* ── Price ── */
+.ap-price {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Stock value coloring ── */
+.ap-stock-value {
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ap-stock-ok    { color: #4ade80; }
+.ap-stock-low   { color: #fbbf24; }
+.ap-stock-out   { color: #ef4444; }
+
+/* ── Stock edit input ── */
+.ap-stock-input {
+  width: 72px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 200, 60, 0.5);
+  background: rgba(255, 200, 60, 0.07);
+  color: #ffc83c;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  text-align: center;
+}
+
+.ap-stock-input:focus {
+  border-color: #ffc83c;
+  box-shadow: 0 0 0 2px rgba(255, 200, 60, 0.15);
+}
+
+/* ── Status badges ── */
+.ap-status-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.ap-status-ok {
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.25);
+}
+
+.ap-status-low {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.ap-status-out {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* ── Action buttons ── */
+.ap-action-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.ap-btn-edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 200, 60, 0.3);
+  background: rgba(255, 200, 60, 0.07);
+  color: #ffc83c;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.ap-btn-edit:hover {
+  background: rgba(255, 200, 60, 0.15);
+  border-color: rgba(255, 200, 60, 0.55);
+}
+
+.ap-btn-save {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ap-btn-save:hover:not(:disabled) {
+  background: rgba(74, 222, 128, 0.22);
+}
+
+.ap-btn-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ap-btn-cancel {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ap-btn-cancel:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ── Success row flash ── */
+@keyframes rowSuccessFlash {
+  0%   { background: rgba(74, 222, 128, 0.12); }
+  100% { background: transparent; }
+}
+
+.ap-row-success {
+  animation: rowSuccessFlash 2s ease forwards;
+}
