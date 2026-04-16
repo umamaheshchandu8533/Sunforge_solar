@@ -8,22 +8,36 @@ const productSchema = new mongoose.Schema(
       required: [true, "Product name is required"],
       trim: true,
     },
-    sku: {
+    /* sku: {
       type: String,
       unique: true,
       sparse: true, // allows multiple docs without a SKU
       trim: true,
+    }, */
+
+    capacity: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    brand: {
+      type: String,
+      required: true,
+      trim: true,
     },
     category: {
       type: String,
+      required: [true, "Category is required"],
       trim: true,
     },
     price: {
       type: Number,
+      required: [true, "Price is required"],
       min: [0, "Price cannot be negative"],
     },
     stock: {
       type: Number,
+      required: [true, "Stock is required"],
       default: 0,
       min: [0, "Stock cannot be negative"],
     },
@@ -45,5 +59,9 @@ const productSchema = new mongoose.Schema(
     timestamps: true, // adds createdAt & updatedAt automatically
   }
 );
+
+// compound index for duplicate check
+productSchema.index({ category: 1, brand: 1, capacity: 1 });
+
 
 module.exports = mongoose.model("Product", productSchema);

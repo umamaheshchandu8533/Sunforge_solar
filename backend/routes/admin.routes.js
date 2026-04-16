@@ -3,11 +3,7 @@ const express = require("express");
 const router = express.Router();
 const { protect } = require("../middleware/protect");
 const isAdmin = require("../middleware/isAdmin");
-const {
-    getAllVisits,
-    getAllProducts,
-    updateProductStock,
-} = require("../controllers/adminController");
+const { getAllVisits, getAllProducts, updateProduct, createProduct } = require("../controllers/adminController");
 
 // All admin routes require a valid JWT + admin role
 router.use(protect);
@@ -18,6 +14,7 @@ router.get("/visits", getAllVisits);
 
 // ── Products ─────────────────────────────────────────────────
 router.get("/products", getAllProducts);
-router.patch("/products/:id/stock", updateProductStock);
+router.put("/products/:id/", updateProduct);
+router.post("/products", createProduct);
 
 module.exports = router;
